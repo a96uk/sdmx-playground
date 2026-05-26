@@ -1,0 +1,268 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>uk.a96</groupId>
+    <artifactId>sdmx-playground</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>SDMX Playground</name>
+
+    <description>
+       Useful snippets of code
+    </description>
+
+    <modules>
+        <module>sdmx-playground-semver</module>
+    </modules>
+
+    <properties>
+        <!-- ========================== -->
+        <!-- Encoding & Java compliance -->
+        <!-- ========================== -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+
+        <!-- ========================== -->
+        <!-- Project versions           -->
+        <!-- ========================== -->
+        <sdmx-core.version>2.5.0</sdmx-core.version>
+
+
+        <!-- ========================== -->
+        <!-- Plugin versions            -->
+        <!-- ========================== -->
+        <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
+        <maven-deploy-plugin.version>3.1.2</maven-deploy-plugin.version>
+        <maven-jar-plugin.version>3.4.1</maven-jar-plugin.version>
+        <maven-replacer-plugin.version>1.4.1</maven-replacer-plugin.version>
+        <maven-source-plugin.version>3.3.1</maven-source-plugin.version>
+        <maven-surefire-plugin.version>3.2.5</maven-surefire-plugin.version>
+        <maven-war-plugin.version>3.3.2</maven-war-plugin.version>
+        <cyclonedx.version>2.7.4</cyclonedx.version>
+        <jacoco-maven-plugin.version>0.8.12</jacoco-maven-plugin.version>
+    </properties>
+
+    <!-- ================================================================ -->
+    <!-- DEPENDENCY MANAGEMENT                                            -->
+    <!-- ================================================================ -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-audit</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-core-structure</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-core-sdmx</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-core-xlsx</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-core-dao</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-core-data</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-csv</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-edi</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-json</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-kafka</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-ml</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-publication</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-reporttemplate</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-rest</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-search</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-security</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-sdmx-vtl</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-utils-hibernate</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-utils-mongodb</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-utils-mail</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-utils-http</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-utils-spring</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.sdmx</groupId>
+                <artifactId>fusion-xl</artifactId>
+                <version>${sdmx-core.version}</version>
+            </dependency>
+         
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- ================================================================ -->
+    <!-- PLUGIN MANAGEMENT                                                -->
+    <!-- ================================================================ -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven-compiler-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>${maven-deploy-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>${maven-jar-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>${maven-source-plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <id>attach-sources</id>
+                            <goals>
+                                <goal>jar</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-report-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-war-plugin</artifactId>
+                    <version>${maven-war-plugin.version}</version>
+                    <configuration>
+                        <failOnMissingWebXml>false</failOnMissingWebXml>
+                        <archive>
+                            <addMavenDescriptor>false</addMavenDescriptor>
+                            <manifest>
+                                <addClasspath>true</addClasspath>
+                                <addExtensions/>
+                            </manifest>
+                            <manifestEntries>
+                                <Build-Number>${build.number}</Build-Number>
+                                <Build-Date>${maven.build.timestamp}</Build-Date>
+                            </manifestEntries>
+                        </archive>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>com.google.code.maven-replacer-plugin</groupId>
+                    <artifactId>maven-replacer-plugin</artifactId>
+                    <version>${maven-replacer-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <artifactId>sonar-maven-plugin</artifactId>
+                    <version>${sonar-maven-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco-maven-plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <id>prepare-agent</id>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                        </execution>
+                        <execution>
+                            <id>report</id>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
