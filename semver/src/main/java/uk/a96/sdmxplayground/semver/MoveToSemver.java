@@ -30,6 +30,10 @@ import io.sdmx.utils.core.io.PathUtil;
 import io.sdmx.utils.core.io.ReadableDataLocationTmp;
 import io.sdmx.utils.sdmx.xs.SdmxVersion;
 
+/**
+ * Upgrades two part versioned structures in the Structures.xml file (under src/main/resources) to a three part (semver) versioned structure
+ * written to src/main/resources/Upgraded.xml.  All cross references are updated.
+ */
 public class MoveToSemver {
     //Change reference to latest minor, i.e. 1.3+.0, if false changes to absolute i.e. 1.3.0
     boolean ref2LatestMinor = true;
