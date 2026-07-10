@@ -1,99 +1,44 @@
+package uk.a96.sdmxplayground.structure.iso20022;
 import java.io.OutputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
 
 import io.sdmx.api.csv.CellReaderEngine;
-import io.sdmx.api.date.PeriodContents;
-import io.sdmx.api.date.PeriodsContainer;
 import io.sdmx.api.date.SdmxPeriod;
 import io.sdmx.api.io.ReadableDataLocation;
 import io.sdmx.api.sdmx.constants.STRUCTURE_OUTPUT_FORMAT;
 import io.sdmx.api.sdmx.manager.output.StructureWriterManager;
-import io.sdmx.api.sdmx.manager.structure.ISemanticVersionManager;
 import io.sdmx.api.sdmx.model.beans.SdmxBeans;
-import io.sdmx.api.sdmx.model.beans.base.ISdmxVersion;
-import io.sdmx.api.sdmx.model.beans.codelist.CodelistBean;
 import io.sdmx.api.sdmx.model.mutable.codelist.CodeMutableBean;
 import io.sdmx.api.sdmx.model.mutable.codelist.CodelistMutableBean;
 import io.sdmx.core.sdmx.format.SdmxStructureFormat;
-import io.sdmx.core.sdmx.manager.structure.SemanticVersionManager;
 import io.sdmx.core.sdmx.manager.structure.StructureWriterManagerImpl;
 import io.sdmx.format.ml.application.SdmxMLModule;
 import io.sdmx.format.xlsx.engine.data.ExcelWorkbookReaderEngine;
 import io.sdmx.im.beans.container.SdmxBeansImpl;
 import io.sdmx.im.mutable.codelist.CodeMutableBeanImpl;
 import io.sdmx.im.mutable.codelist.CodelistMutableBeanImpl;
-import io.sdmx.utils.core.date.PeriodObjectContents;
-import io.sdmx.utils.core.date.PeriodsContainerImpl;
 import io.sdmx.utils.core.date.SdmxPeriodImpl;
 import io.sdmx.utils.core.io.PathUtil;
 import io.sdmx.utils.core.io.ReadableDataLocationTmp;
 import io.sdmx.utils.core.object.ObjectUtil;
 
 /**
- * Convert ISO2022 External Code Sets into SDMX Codelists
+ * Convert ISO2022 External Code Sets Excel files into SDMX Codelists file
  */
 public class ISO2022ExternalCodeSets {
     private static final String baseLocation = "src/main/resources/";
+    private static final String excelFileName = "1Q2026_externalcodesets_v1.xlsx";
+    private static final String sdmxOutputFileName = "ISO20022_ExternalCodeSets.xlsx";
 
     public static void main(String[] args) {
         SdmxMLModule.register();
 
         SdmxBeans beans = readExcel();
-        writeToFile(beans, "ISO20022_ExternalCodeSets_Versions.xml");
+        writeToFile(beans, sdmxOutputFileName);
     }
-
-    private static class ISO2022CodeSet {
-        private CodelistMutableBean codelist;
-        private PeriodsContainer<Set<CodeMutableBean>> codeContainer;
-
-        public ISO2022CodeSet(CodelistMutableBean codelist) {
-            this.codelist = codelist;
-            this.codelist.setVersion("1.0.0");
-            //Create Container with Default values for all periods
-            PeriodContents<Set<CodeMutableBean>> contents = new PeriodObjectContents<CodeMutableBean>();
-            codeContainer = new PeriodsContainerImpl<>(contents);
-        }
-
-
-        public void addCode(SdmxPeriod validityPeriod, CodeMutableBean code) {
-            codeContainer.addContents(Set.of(code), validityPeriod);
-        }
-
-        public void buildCodelists(SdmxBeans beans) {
-            ISemanticVersionManager versionManager = new SemanticVersionManager(beans);
-
-
-            CodelistBean previousCodelist = null;
-            Set<SdmxPeriod> sortedPeriods = new TreeSet<>(codeContainer.getPeriods());
-            for(SdmxPeriod p : sortedPeriods) {
-                Set<CodeMutableBean> codes = codeContainer.getContents(p);
-                //Sort the set by ID
-                List<CodeMutableBean> sortedCodes = new ArrayList<>(codes);
-                sortedCodes.sort((o1, o2) -> o1.getId().compareTo(o2.getId()));
-                if(sortedCodes.isEmpty()) {
-                    continue;
-                }
-                codelist.setItems(sortedCodes);
-                CodelistBean nextVersion = codelist.getImmutableInstance();
-
-                if(previousCodelist != null) {
-                    ISdmxVersion versionChange = versionManager.determineMinVersionChange(previousCodelist, nextVersion);
-                    codelist.setVersion(versionChange);
-                    nextVersion = codelist.getImmutableInstance();
-                }
-                beans.addIdentifiable(nextVersion);
-                previousCodelist = nextVersion;
-            }
-        }
-    }
-
 
     public static void writeToFile(SdmxBeans beans, String fileName) {
         Path outputFile = Paths.get("src/main/resources/"+fileName);
@@ -103,7 +48,7 @@ public class ISO2022ExternalCodeSets {
     }
 
     private static SdmxBeans readExcel() {
-        CellReaderEngine cellReader = obtainReader("1Q2026_externalcodesets_v1.xlsx");
+        CellReaderEngine cellReader = obtainReader(excelFileName);
 
         Map<String, ISO2022CodeSet> definitions = null;
         while(cellReader.moveNextWorkSheet()) {
@@ -131,7 +76,7 @@ public class ISO2022ExternalCodeSets {
             String name = cellReader.getValue(1);
             CodelistMutableBean mutable = new CodelistMutableBeanImpl();
             mutable.setId(id);
-            mutable.setAgencyId("ISO20022");
+            mutable.setAgencyId("ISO20022.EXT");
             mutable.addName("en", id);
             mutable.addDescription("en", name);
             definitions.put(id, new ISO2022CodeSet(mutable));
